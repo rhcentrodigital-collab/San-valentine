@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #ffebee;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yes {
+            background-color: #ff5252;
+            color: white;
+        }
+
+        #yes:hover {
+            background-color: #e53935;
+        }
+
+        #no {
+            background-color: #e0e0e0;
+            color: #424242;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1>¿Quieres ser mi San Valentín? 💘</h1>
+
+    <!-- IMAGEN ACTUALIZADA -->
+    <img src="https://i.pinimg.com/736x/89/ae/a9/89aea9cbff73d8fb828ffa0ebb5f62a0.jpg"
+         alt="Imagen romántica de San Valentín">
+
+    <p>Prometo compartir mi comida, mis risas y mi vida contigo 🦝❤️</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="aceptar()">¡Sí!</button>
+        <button id="no" onmouseenter="moverNo()">No</button>
+    </div>
+</div>
+
+<script>
+function aceptar() {
+    alert("¡Sabía que dirías que sí! 💖🥰\nPrepárate para el mejor San Valentín.");
+}
+
+function moverNo() {
+    const btn = document.getElementById("no");
+    const card = document.getElementById("card");
+
+    const maxX = card.clientWidth - btn.offsetWidth;
+    const maxY = card.clientHeight - btn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
